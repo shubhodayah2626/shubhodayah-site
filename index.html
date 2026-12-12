@@ -1110,20 +1110,26 @@ html[data-device="phone"] .btn-buy-yantra{padding:7px 12px!important;font-size:.
 <!-- ===== COSMIC INTRO ===== -->
 <style>
   #cosmicIntro{position:fixed;inset:0;z-index:99999;overflow:hidden;
-    background:radial-gradient(ellipse at 50% 40%,#2A1145 0%,#150925 45%,#04020A 100%);
+    background:radial-gradient(ellipse at 50% 40%,#FFE3A6 0%,#F6A47C 44%,#C95F63 100%);
     transition:opacity 1.4s ease;}
   #cosmicIntro.done{opacity:0;pointer-events:none;}
   body.intro-lock{overflow:hidden;}
   #ciVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+    filter:saturate(1.22) brightness(1.18) sepia(.12) hue-rotate(-8deg);
     transition:opacity 1.8s ease, filter 1.8s ease;}
   #ciVideo.fading{opacity:.18;filter:blur(3px) saturate(.6);}
-  #ciBloom{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;}
+  #cosmicIntro::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(135deg,rgba(255,205,145,.28) 0%,rgba(247,157,126,.20) 44%,rgba(255,226,163,.24) 100%),
+      radial-gradient(ellipse 72% 60% at 50% 18%,rgba(255,239,188,.22),transparent 72%);
+    mix-blend-mode:screen;}
+  #ciBloom{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;}
   #ciWord{position:absolute;left:0;right:0;bottom:12%;text-align:center;
     font-family:var(--serif-b),Georgia,serif;
     letter-spacing:clamp(1px,1.1vw,8px);
     font-size:clamp(.62rem,3.1vw,.95rem);
     padding:0 14px;box-sizing:border-box;
-    white-space:nowrap;color:#A9713F;opacity:0;
+    white-space:nowrap;color:#A9713F;opacity:0;z-index:3;
     transition:opacity 1.5s ease;text-transform:uppercase;pointer-events:none;}
   @media(max-width:420px){
     #ciWord{letter-spacing:1px;font-size:.62rem;bottom:14%;}
